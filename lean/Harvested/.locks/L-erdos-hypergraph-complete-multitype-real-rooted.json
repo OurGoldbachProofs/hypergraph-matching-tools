@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/HypergraphCompleteMultitypeRealRooted.lean": "b840cada7a87da46676bf3fe91ef0d42f2d47e1acff97f9f3d03c164638e39ad"
+  },
+  "harvested_at": "2026-12-18T07:11:07Z",
+  "module": "Conjectures.Erdos.HypergraphCompleteMultitypeRealRooted",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "OurGoldbachProofs/hypergraph-matching-tools (Dec 2026)",
+  "task_id": "L-erdos-hypergraph-complete-multitype-real-rooted",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
