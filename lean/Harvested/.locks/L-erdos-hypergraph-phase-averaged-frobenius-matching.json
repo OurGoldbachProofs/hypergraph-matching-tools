@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/HypergraphPhaseAveragedFrobeniusMatching.lean": "7f24b1d62f280cc94b2b9d890cee75f6fab2170cf7f3b2823dc6260183bdb6b1"
+  },
+  "harvested_at": "2026-12-18T07:11:07Z",
+  "module": "Conjectures.Erdos.HypergraphPhaseAveragedFrobeniusMatching",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "OurGoldbachProofs/hypergraph-matching-tools (Dec 2026)",
+  "task_id": "L-erdos-hypergraph-phase-averaged-frobenius-matching",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
