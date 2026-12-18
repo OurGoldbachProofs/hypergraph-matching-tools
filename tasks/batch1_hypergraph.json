@@ -1,0 +1,102 @@
+{
+  "batch_id": "2026-12-18-batch1-erdos-hypergraph-tools",
+  "desk": "erdos",
+  "tasks": [
+    {
+      "id": "L-erdos-hypergraph-complete-multitype-real-rooted",
+      "title": "All-Negative Real-Rootedness of Complete Multi-Multiplicity Hypergraph Matching Polynomials",
+      "desk": "erdos",
+      "route_id": "hypergraph-matching-tools",
+      "program": "Hypergraph Matching Tools — Matching Polynomials, Real-Rootedness, Fuss–Catalan Pressure, & Combinatorics",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "OurGoldbachProofs/hypergraph-matching-tools (Dec 2026)",
+      "plain_statement": {
+        "zh": "对任意 r ≥ 1、部分大小 n : Fin r → ℕ、重数 a : Fin r → ℕ（a_i ≥ 1）及最大匹配数 m = min_i ⌊n_i / a_i⌋，证明完全多部多重数超图匹配多项式 P(z) = ∑_{j=0}^m (z^j / j!) ∏_{i=1}^r (n_i)_{a_i j} 的全部 m 个根均为严格负实数（在 ℝ 上完全分解为 P(z) = c_m ∏_{k=1}^m (z - r_k)，r_k < 0）。",
+        "en": "For any r ≥ 1, part sizes n : Fin r → ℕ, multiplicities a : Fin r → ℕ (a_i ≥ 1), and maximum matching size m = min_i ⌊n_i / a_i⌋, prove that the complete multi-multiplicity hypergraph matching polynomial P(z) = ∑_{j=0}^m (z^j / j!) ∏_{i=1}^r (n_i)_{a_i j} splits completely over ℝ with all m roots strictly negative."
+      },
+      "brief": {
+        "zh": "【技术路线】先用 Gauss 下降阶乘分裂恒等式 (N)_{a j} = a^{a j} ∏_{l=0}^{a-1} ((N - l)/a)_j 将每个多重数因子拆为单重数下降阶乘积；再对每个参数 α > m - 1 利用 Rolle 阻尼微分算子 (1 - r d/ds) F(s) = -r e^{s/r} (d/ds)(e^{-s/r} F(s)) 与零点交错引理归纳保持全负实根性，起点为 (1 + z)^m。",
+        "en": "Proof route: apply Gauss's falling-factorial splitting identity (N)_{a j} = a^{a j} ∏_{l=0}^{a-1} ((N - l)/a)_j to reduce each multiplicity factor to a product of simple falling factorials; then induct on the factors starting from (1 + z)^m using Rolle's theorem on the damping operator (1 - r d/ds) F(s) = -r e^{s/r} (d/ds)(e^{-s/r} F(s)) and the exponent margin (n_i - l)/a_i > m - 1."
+      },
+      "statement": "letI := Classical.propDecidable;\n  ∀ (r : ℕ), 1 ≤ r →\n  ∀ (n a : Fin r → ℕ),\n    (∀ i : Fin r, 1 ≤ a i) →\n    ∀ (m : ℕ),\n      (∀ i : Fin r, a i * m ≤ n i) →\n      (∃ i : Fin r, n i < a i * (m + 1)) →\n      let descPoch : ℝ → ℕ → ℝ := fun x k => ∏ l ∈ Finset.range k, (x - (l : ℝ))\n      let P : Polynomial ℝ :=\n        ∑ j ∈ Finset.range (m + 1),\n          Polynomial.C ((∏ i : Fin r, descPoch (n i : ℝ) (a i * j)) / (Nat.factorial j : ℝ)) *\n            Polynomial.X ^ j\n      ∃ roots : Fin m → ℝ,\n        (∀ k : Fin m, roots k < 0) ∧\n        P = Polynomial.C (P.coeff m) * ∏ k : Fin m, (Polynomial.X - Polynomial.C (roots k))",
+      "points_base": 460,
+      "points": 460
+    },
+    {
+      "id": "L-erdos-hypergraph-fuss-catalan-saddle-and-moments",
+      "title": "Fuss–Catalan Hypermatching Power-Series Identity Y = X(1 - Y)^r and Saddle-Equation Scaling",
+      "desk": "erdos",
+      "route_id": "hypergraph-matching-tools",
+      "program": "Hypergraph Matching Tools — Matching Polynomials, Real-Rootedness, Fuss–Catalan Pressure, & Combinatorics",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "OurGoldbachProofs/hypergraph-matching-tools (Dec 2026)",
+      "plain_statement": {
+        "zh": "对任意 r ≥ 2，记带符号 Fuss–Catalan 系数 fc(j) = (-1)^{j-1} C(r j, j) / ((r - 1)j + 1)（j ≥ 1，fc(0) = 0）及形式幂级数 Y ∈ ℚ[[X]]。证明：(1) 组合恒等式 ((r - 1)j + 1) · C(r j, j - 1) / j = C(r j, j)；(2) 精确形式幂级数方程 Y = X (1 - Y)^r；(3) 对实鞍点方程 t = z (1/r - t)^r（0 ≤ t < 1/r），缩放 y = r t 满足 y = (z / r^{r-1}) (1 - y)^r。",
+        "en": "For any r ≥ 2, define the signed Fuss–Catalan sequence fc(j) = (-1)^{j-1} C(r j, j) / ((r - 1)j + 1) for j ≥ 1 (fc(0) = 0) and formal power series Y ∈ ℚ[[X]]. Prove: (1) ((r - 1)j + 1) · C(r j, j - 1) / j = C(r j, j); (2) the exact formal power-series identity Y = X (1 - Y)^r; (3) the real saddle-equation scaling t = z (1/r - t)^r ⇒ r t = (z / r^{r-1}) (1 - r t)^r."
+      },
+      "brief": {
+        "zh": "【技术路线】利用 Raney 引理 / 循环移位或二项式卷积恒等式（Rothe–Hagen 恒等式）证明 [X^j] (1 - Y)^r = fc(j + 1)（或令 U = (1 - Y)^{-1} 证明 U = 1 + X U^r 的正系数版本再做代入）；(1) 与 (3) 为直接有理/实代数恒等式。",
+        "en": "Proof route: prove the Raney / Rothe–Hagen binomial convolution identity (or prove the unsigned Fuss–Catalan series U = 1 + X U^r and substitute Y = 1 - U^{-1}) to establish Y = X (1 - Y)^r coefficient-by-coefficient; parts (1) and (3) are direct rational/real algebraic identities."
+      },
+      "statement": "letI := Classical.propDecidable;\n  ∀ (r : ℕ), 2 ≤ r →\n    let fc : ℕ → ℚ := fun j =>\n      if j = 0 then 0\n      else ((-1 : ℚ) ^ (j - 1)) * ((Nat.choose (r * j) j : ℚ) / (((r - 1) * j + 1 : ℕ) : ℚ))\n    let Y : PowerSeries ℚ := PowerSeries.mk fc\n    (∀ j : ℕ, 1 ≤ j →\n      (((r - 1) * j + 1 : ℕ) : ℚ) * ((Nat.choose (r * j) (j - 1) : ℚ) / (j : ℚ)) =\n        (Nat.choose (r * j) j : ℚ)) ∧\n    Y = PowerSeries.X * (1 - Y) ^ r ∧\n    (∀ (z t : ℝ), 0 ≤ z → 0 ≤ t → t < 1 / (r : ℝ) →\n      t = z * (1 / (r : ℝ) - t) ^ r →\n      (r : ℝ) * t = (z / (r : ℝ) ^ (r - 1)) * (1 - (r : ℝ) * t) ^ r)",
+      "points_base": 420,
+      "points": 420
+    },
+    {
+      "id": "L-erdos-hypergraph-phase-averaged-frobenius-matching",
+      "title": "Phase-Averaged Truncated-Algebra Hypergraph Matching Polynomial Identity over Finite Fields",
+      "desk": "erdos",
+      "route_id": "hypergraph-matching-tools",
+      "program": "Hypergraph Matching Tools — Matching Polynomials, Real-Rootedness, Fuss–Catalan Pressure, & Combinatorics",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "OurGoldbachProofs/hypergraph-matching-tools (Dec 2026)",
+      "plain_statement": {
+        "zh": "设 F_q 为任意有限域（q = |F_q|），(V, E, inc) 为任意有限超图，w : E → F_q 为边权。在截断单项式条件（每个顶点 v 的总次数 ∑_{e ∋ v} k_e < q）下定义 L_q(u) = ∑_{k : E → Fin q, 满足顶点次数 < q} ∏_{e ∈ E} C(q - 1, k_e) u_e^{k_e}。证明对边相位 α : E → F_q^× 求和满足 ∑_α L_q(α · w) = (q - 1)^{|E|} ∑_{M 匹配} ∏_{e ∈ M} w_e^{q - 1}。",
+        "en": "Let F_q be any finite field (q = |F_q|), (V, E, inc) any finite hypergraph, and w : E → F_q edge weights. Define L_q(u) = ∑_{k : E → Fin q, ∀ v, ∑_{e ∋ v} k_e < q} ∏_{e ∈ E} C(q - 1, k_e) u_e^{k_e}. Prove that summing over edge phases α : E → F_q^× yields ∑_α L_q(α · w) = (q - 1)^{|E|} ∑_{M matching} ∏_{e ∈ M} w_e^{q - 1}."
+      },
+      "brief": {
+        "zh": "【技术路线】交换 ∑_α 与 ∑_k，利用乘积分配律将相位和分解为 ∏_{e ∈ E} ∑_{a ∈ F_q^×} a^{k_e}。对 0 < k_e < q - 1，利用有限域乘法群 F_q^× 的循环性（存在 g 使 g^{k_e} ≠ 1）证和为 0；仅余 k_e ∈ {0, q - 1}。记 M = {e : k_e = q - 1}，由 q ≥ 2 知顶点次数条件 (q - 1) · deg_M(v) < q 等价于 deg_M(v) ≤ 1，即 M 恰为超图匹配，且 C(q - 1, 0) = C(q - 1, q - 1) = 1。",
+        "en": "Proof route: swap ∑_α and ∑_k and factor the phase sum as ∏_{e ∈ E} ∑_{a ∈ F_q^×} a^{k_e}. Since F_q^× is cyclic of order q - 1, the character sum vanishes for every 0 < k_e < q - 1, leaving only k_e ∈ {0, q - 1}. Setting M = {e : k_e = q - 1}, since q ≥ 2 the truncation condition (q - 1) · deg_M(v) < q holds iff deg_M(v) ≤ 1, i.e., iff M is a matching, and C(q - 1, 0) = C(q - 1, q - 1) = 1."
+      },
+      "statement": "letI := Classical.propDecidable;\n  ∀ (Fq : Type) [Field Fq] [Fintype Fq] [DecidableEq Fq]\n    (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]\n    (inc : E → Finset V) (w : E → Fq),\n    let q : ℕ := Fintype.card Fq\n    let Lq : (E → Fq) → Fq := fun u =>\n      ∑ k : E → Fin q,\n        if ∀ v : V, (∑ e ∈ Finset.univ.filter (fun e => v ∈ inc e), (k e : ℕ)) < q then\n          ∏ e : E, ((Nat.choose (q - 1) (k e : ℕ) : Fq) * (u e) ^ (k e : ℕ))\n        else 0\n    (∑ α : E → Units Fq, Lq (fun e => (α e : Fq) * w e)) =\n      (((q - 1 : ℕ) : Fq) ^ Fintype.card E) *\n        ∑ M : Finset E,\n          if (∀ e₁ ∈ M, ∀ e₂ ∈ M, e₁ ≠ e₂ → Disjoint (inc e₁) (inc e₂)) then\n            ∏ e ∈ M, (w e) ^ (q - 1)\n          else 0",
+      "points_base": 360,
+      "points": 360
+    },
+    {
+      "id": "L-erdos-hypergraph-four-edge-three-uniform-non-real-rooted",
+      "title": "Minimal 4-Edge 3-Uniform Hypergraph with Non-Real-Rooted Matching Polynomial 1 + 4X + 3X² + X³",
+      "desk": "erdos",
+      "route_id": "hypergraph-matching-tools",
+      "program": "Hypergraph Matching Tools — Matching Polynomials, Real-Rootedness, Fuss–Catalan Pressure, & Combinatorics",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "OurGoldbachProofs/hypergraph-matching-tools (Dec 2026)",
+      "plain_statement": {
+        "zh": "构造 9 顶点 4 条边的 3-一致超图 E ⊆ P(Fin 9)（每条边基数为 3），使得其匹配多项式恰好为 M(X) = 1 + 4X + 3X² + X³，其导数 M'(x) > 0 对一切实数 x 成立（从而在 ℝ 上严格单调递增、至多一个实根），进而 M(X) 无法在 ℝ[X] 中分解为三个一次因子之积（说明 Heilmann–Lieb 实根定理在 3-一致超图上失效）。",
+        "en": "Exhibit a 4-edge 3-uniform hypergraph E on 9 vertices whose matching polynomial equals M(X) = 1 + 4X + 3X² + X³, prove (derivative M).eval x > 0 for all x : ℝ, and deduce that M cannot split into three linear factors over ℝ (showing that the Heilmann–Lieb real-rootedness theorem fails for 3-uniform hypergraphs)."
+      },
+      "brief": {
+        "zh": "【技术路线】取三条两两不交的 3-边 e₁ = {0,1,2}、e₂ = {3,4,5}、e₃ = {6,7,8} 与第四条横截边 e₄ = {0,3,6}。e₄ 与 e₁, e₂, e₃ 均相交，故匹配计数为 1, 4, 3, 1；M'(x) = 3x² + 6x + 4 = 3(x+1)² + 1 > 0；若 M = (X-r₁)(X-r₂)(X-r₃)，则由实数 Rolle 定理或比较系数 (r₁+r₂+r₃)² - 2(r₁r₂+r₁r₃+r₂r₃) = r₁²+r₂²+r₃² ≥ 0 与 3² - 2·4 = 1... 注意应比较 (r₁-r₂)²+(r₂-r₃)²+(r₃-r₁)² = 2(e₁² - 3e₂) = 2(9 - 12) = -6 < 0，立得矛盾！",
+        "en": "Proof route: take three disjoint 3-edges e₁ = {0,1,2}, e₂ = {3,4,5}, e₃ = {6,7,8} and a transversal edge e₄ = {0,3,6}. Then M(X) = 1 + 4X + 3X² + X³ and M'(x) = 3(x+1)² + 1 > 0. If M = (X-r₁)(X-r₂)(X-r₃) over ℝ, Vieta's formulas give (r₁-r₂)² + (r₂-r₃)² + (r₃-r₁)² = 2((r₁+r₂+r₃)² - 3(r₁r₂+r₁r₃+r₂r₃)) = 2(9 - 12) = -6 < 0, contradiction."
+      },
+      "statement": "letI := Classical.propDecidable;\n  ∃ (E : Finset (Finset (Fin 9))),\n    E.card = 4 ∧\n    (∀ e ∈ E, e.card = 3) ∧\n    let M : Polynomial ℝ :=\n      ∑ S ∈ E.powerset,\n        if (∀ e₁ ∈ S, ∀ e₂ ∈ S, e₁ ≠ e₂ → Disjoint e₁ e₂) then\n          Polynomial.X ^ S.card\n        else 0\n    M = 1 + 4 * Polynomial.X + 3 * Polynomial.X ^ 2 + Polynomial.X ^ 3 ∧\n    (∀ x : ℝ, 0 < (Polynomial.derivative M).eval x) ∧\n    (¬ ∃ r₁ r₂ r₃ : ℝ,\n      M = (Polynomial.X - Polynomial.C r₁) * (Polynomial.X - Polynomial.C r₂) *\n          (Polynomial.X - Polynomial.C r₃))",
+      "points_base": 180,
+      "points": 180
+    }
+  ]
+}
