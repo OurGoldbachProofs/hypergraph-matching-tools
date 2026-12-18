@@ -1,0 +1,15 @@
+name = "hypergraph_matching_tools"
+version = "0.1.0"
+defaultTargets = ["HypergraphTools"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "HypergraphTools"
+globs = ["HypergraphTools", "HypergraphTools.+"]
+allowNonModules = true
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false }
