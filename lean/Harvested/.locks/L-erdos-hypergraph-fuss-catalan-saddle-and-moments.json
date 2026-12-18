@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/HypergraphFussCatalanSaddleAndMoments.lean": "0404c1ce90111ae57e34ff9e6f9174ac63c1080e9768ae61f32d5b7d1e20d495"
+  },
+  "harvested_at": "2026-12-18T07:11:07Z",
+  "module": "Conjectures.Erdos.HypergraphFussCatalanSaddleAndMoments",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "OurGoldbachProofs/hypergraph-matching-tools (Dec 2026)",
+  "task_id": "L-erdos-hypergraph-fuss-catalan-saddle-and-moments",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
